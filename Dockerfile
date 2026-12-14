@@ -7,6 +7,11 @@ ARG GID=1000
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 WORKDIR /app
 
+# Install dependencies into a venv rather than the system site-packages. It stays
+# owned by root, so the app user can use it but not change it. Putting it first
+# on PATH makes `python`, `pip` and `gunicorn` resolve to the venv.
+ENV VIRTUAL_ENV=/opt/venv PATH=/opt/venv/bin:$PATH
+RUN python -m venv "$VIRTUAL_ENV"
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
