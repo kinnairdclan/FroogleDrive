@@ -1,10 +1,12 @@
 steps:
   - name: test
-    image: python:3.13-slim
+    image: python:3.15-slim
     commands:
-      - pip install --no-cache-dir -r requirements-dev.txt
-      - coverage run -m pytest -q
-      - coverage report --fail-under=100
+      # A venv outside the workspace, so pip doesn't install as root into the system Python
+      - python -m venv /tmp/venv
+      - /tmp/venv/bin/pip install --no-cache-dir -r requirements-dev.txt
+      - /tmp/venv/bin/coverage run -m pytest -q
+      - /tmp/venv/bin/coverage report --fail-under=100
 
   - name: build
     image: plugins/docker
