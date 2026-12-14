@@ -28,5 +28,7 @@ USER ${UID}:${GID}
 
 EXPOSE 8000
 # Threaded workers: sync workers are killed mid-stream after 30s, truncating large
-# downloads, and two slow downloads would occupy every worker
-CMD ["gunicorn", "-w", "2", "--worker-class", "gthread", "--threads", "8", "-b", "0.0.0.0:8000", "--worker-tmp-dir", "/tmp", "--access-logfile", "-", "app:create_app()"]
+# downloads, and two slow downloads would occupy every worker. Full path so the
+# venv's gunicorn is used even if the runtime overrides PATH (e.g. a recreated
+# container that kept an older image's PATH).
+CMD ["/opt/venv/bin/gunicorn", "-w", "2", "--worker-class", "gthread", "--threads", "8", "-b", "0.0.0.0:8000", "--worker-tmp-dir", "/tmp", "--access-logfile", "-", "app:create_app()"]
