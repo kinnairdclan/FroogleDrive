@@ -8,6 +8,7 @@ steps:
     commands:
       # A venv outside the workspace, so pip doesn't install as root into the system Python
       - python -m venv /tmp/venv
+      - /tmp/venv/bin/python -m pip install --no-cache-dir --upgrade pip
       - /tmp/venv/bin/pip install --no-cache-dir -r requirements-dev.txt
       - /tmp/venv/bin/coverage run -m pytest -q
       - /tmp/venv/bin/coverage report --fail-under=100

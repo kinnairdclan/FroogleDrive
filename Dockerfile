@@ -11,7 +11,8 @@ WORKDIR /app
 # owned by root, so the app user can use it but not change it. Putting it first
 # on PATH makes `python`, `pip` and `gunicorn` resolve to the venv.
 ENV VIRTUAL_ENV=/opt/venv PATH=/opt/venv/bin:$PATH
-RUN python -m venv "$VIRTUAL_ENV"
+RUN python -m venv "$VIRTUAL_ENV" \
+ && python -m pip install --no-cache-dir --upgrade pip
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
