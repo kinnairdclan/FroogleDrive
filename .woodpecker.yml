@@ -1,10 +1,10 @@
 steps:
   - name: test
     image: python:3-slim
-    # Same filter as the build step: only master, on push, cron and manual runs
+    # Any branch and pull requests (e.g. Dependabot's), so changes are tested
+    # before they reach master. Publishing stays master-only in the build step.
     when:
-      - event: [push, cron, manual]
-        branch: master
+      - event: [push, pull_request, cron, manual]
     commands:
       # A venv outside the workspace, so pip doesn't install as root into the system Python
       - python -m venv /tmp/venv
