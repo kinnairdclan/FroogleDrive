@@ -1,10 +1,10 @@
 steps:
   - name: test
     image: python:3.15-slim
-    # Every event this repo uses; lists them so CI doesn't run on unexpected ones
-    # (e.g. tags or deployments) and to satisfy Woodpecker's linter
+    # Same filter as the build step: only master, on push, cron and manual runs
     when:
-      - event: [push, pull_request, cron, manual]
+      - event: [push, cron, manual]
+        branch: master
     commands:
       # A venv outside the workspace, so pip doesn't install as root into the system Python
       - python -m venv /tmp/venv
